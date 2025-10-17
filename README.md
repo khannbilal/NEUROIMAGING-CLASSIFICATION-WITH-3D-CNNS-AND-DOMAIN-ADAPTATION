@@ -44,22 +44,23 @@ Preprocessing Steps:
  Visualized latent embeddings via tSNE to confirm domain alignment.
 
 Architecture (Textual Diagram)
-             ┌─────────────────────────────┐
-             │ Input 3D MRI Volume         │
-             └────────────┬────────────────┘
-                          │
-             ┌────────────▼────────────┐
-             │ 3D ResNet Feature Extractor │
-             └────────────┬────────────┘
-                          │
-          ┌───────────────▼────────────────┐
-          │ Shared Latent Representation    │
-          └──────┬────────────────┬────────┘
-                 │                │
-   ┌─────────────▼──────────┐  ┌──▼────────────────────┐
-   │ Clinical Label Classifier│  │ Domain Discriminator │
-   │ (SoftMax Output)         │  │ (via GRL – reversed)│
-   └──────────────────────────┘  └──────────────────────┘
+
+                 ┌─────────────────────────────┐
+                 │ Input 3D MRI Volume         │
+                 └────────────┬────────────────┘
+                              │
+                 ┌────────────▼────────────┐
+                 │ 3D ResNet Feature Extractor │
+                 └────────────┬────────────┘
+                              │
+              ┌───────────────▼────────────────┐
+              │ Shared Latent Representation    │
+              └──────┬────────────────┬────────┘
+                     │                │
+       ┌─────────────▼──────────┐  ┌──▼────────────────────┐
+       │ Clinical Label Classifier│  │ Domain Discriminator │
+       │ (SoftMax Output)         │  │ (via GRL – reversed)│
+       └──────────────────────────┘  └──────────────────────┘
 
 Results
 | Dataset Pair (Train→Test) | Balanced Accuracy | ROCAUC  | F1Score  |
